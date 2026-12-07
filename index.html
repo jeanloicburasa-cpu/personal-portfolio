@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="BURASA Jean Loic — Business and Information Technology student and independent software developer.">
+    <title>BURASA Jean Loic | BURASA.dev</title>
+    <style>
+        :root {
+            --bg: #080d18;
+            --panel: #101a2b;
+            --panel2: #142238;
+            --text: #eef4ff;
+            --muted: #a6b4c9;
+            --blue: #55a8ff;
+            --cyan: #5ce1e6;
+            --line: rgba(160, 190, 225, .16)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle at 80% 0%, #132747 0, transparent 34%), var(--bg);
+            color: var(--text);
+            line-height: 1.65
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(8, 13, 24, .92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: .5px
+        }
+
+        .logo span {
+            color: var(--cyan)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            color: var(--muted);
+            font-size: .93rem
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan)
+        }
+
+        .hero {
+            min-height: 500px;
+            display: grid;
+            grid-template-columns: 1.35fr .65fr;
+            gap: 40px;
+            align-items: center;
+            padding: 70px 0
+        }
+
+        .eyebrow,
+        .tag {
+            color: var(--cyan);
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            font-size: .76rem
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 6vw, 4.5rem);
+            line-height: 1.08;
+            margin: 16px 0
+        }
+
+        h1 span {
+            color: var(--blue)
+        }
+
+        .hero p,
+        .intro {
+            color: var(--muted);
+            max-width: 740px
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-weight: 700;
+            border: 1px solid var(--blue)
+        }
+
+        .btn.primary {
+            background: linear-gradient(110deg, #3188ed, #35c6d2);
+            color: #06111e;
+            border: 0
+        }
+
+        .hero-card,
+        .panel,
+        .project,
+        .detail,
+        .skill {
+            background: linear-gradient(145deg, var(--panel), #0c1524);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 23px
+        }
+
+        .hero-card {
+            padding: 28px
+        }
+
+        .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #3188ed, #55e0df);
+            display: grid;
+            place-items: center;
+            color: #071322;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 16px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        section {
+            padding: 65px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 10px
+        }
+
+        .intro {
+            margin-bottom: 25px
+        }
+
+        .two,
+        .projects,
+        .skills {
+            display: grid;
+            gap: 18px
+        }
+
+        .two,
+        .projects {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .skills {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .skill h3,
+        .panel h3,
+        .project h3,
+        .detail h3 {
+            margin-bottom: 8px
+        }
+
+        .skill p,
+        .panel p,
+        .project p,
+        .detail p {
+            color: var(--muted)
+        }
+
+        .skill {
+            padding: 18px
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column
+        }
+
+        .project ul {
+            padding-left: 19px;
+            color: var(--muted);
+            margin: 10px 0
+        }
+
+        .project li {
+            margin: 4px 0
+        }
+
+        .tech {
+            font-size: .84rem;
+            color: #c4d7ef;
+            margin-top: auto;
+            padding-top: 12px
+        }
+
+        .project a,
+        .text-link {
+            color: var(--cyan);
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 14px
+        }
+
+        .preview-note {
+            border: 1px dashed rgba(92, 225, 230, .4);
+            border-radius: 12px;
+            padding: 13px;
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .contact {
+            background: linear-gradient(120deg, #122b49, #10243a);
+            border: 1px solid var(--line);
+            padding: 30px;
+            border-radius: 20px
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin: 10px 0
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            color: var(--cyan)
+        }
+
+        footer {
+            padding: 25px 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: .9rem
+        }
+
+        @media(max-width:760px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 55px 0
+            }
+
+            .two,
+            .projects,
+            .skills {
+                grid-template-columns: 1fr
+            }
+
+            .nav-links {
+                gap: 10px;
+                font-size: .8rem;
+                flex-wrap: wrap;
+                justify-content: flex-end
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="logo" href="#home">BURASA<span>.dev</span></a>
+                <div class="nav-links">
+                    <a href="#about">About</a><a href="#skills">Skills</a>
+                    <a href="#education">Education</a><a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <section class="hero" id="home" style="border:0">
+                <div>
+                    <div class="eyebrow">Business & Information Technology · Software Development · Data Management
+                    </div>
+                    <h1>Hello, I'm<br><span>BURASA Jean Loic.</span></h1>
+                    <p>Business and Information Technology student at the University of Kigali with practical experience
+                        building web applications and organizing business information. I develop practical digital
+                        solutions that support business operations and data management.</p>
+                    <div class="actions"><a class="btn primary" href="#projects">Explore my work</a><a class="btn"
+                            href="#contact">Contact me</a></div>
+                </div>
+                <div class="hero-card">
+                    <div class="avatar">BL</div>
+                    <h3>BURASA Jean Loic</h3>
+                    <p class="muted">Business & IT Student | Independent Software Developer</p>
+                </div>
+            </section>
+            <section id="about">
+                <h2>About me</h2>
+                <p class="intro">My background combines business information technology, web application development,
+                    database design and practical information management.</p>
+                <div class="two">
+                    <div class="panel">
+                        <h3>Who I am</h3>
+                        <p>I am studying for a Bachelor of Science with Honours in Business Information Technology at
+                            the University of Kigali. My interests include business operations, database design,
+                            software development and digital technologies.</p>
+                    </div>
+                    <div class="panel">
+                        <h3>What I build</h3>
+                        <p>I independently designed, developed and deployed SSHMS PRO, a hardware store management
+                            system with inventory, sales, purchase, customer, supplier, payment and reporting functions.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section id="skills">
+                <h2>Skills & Knowledge</h2>
+                <p class="intro">Technical and operational skills developed through formal study and practical software
+                    projects.</p>
+                <div class="skills">
+                    <div class="skill">
+                        <h3>Programming & Web</h3>
+                        <p><b>PHP & Backend Development</b> · Server-side web applications using MVC architecture and
+                            PDO database operations.</p>
+                        <p><b>Python Programming</b> · Python fundamentals and desktop application development.</p>
+                        <p><b>Frontend Development</b> · HTML5, CSS3, JavaScript and responsive web page development.
+                        </p>
+                    </div>
+                    <div class="skill">
+                        <h3>Databases & Architecture</h3>
+                        <p><b>MySQL / MariaDB</b> · Relational database design, SQL and structured data management.</p>
+                        <p><b>Application Architecture</b> · MVC, PDO, user authentication and role-based access control
+                            (RBAC).</p>
+                    </div>
+                    <div class="skill">
+                        <h3>Business Operations</h3>
+                        <p><b>Inventory Management</b> · Product records, stock monitoring and supplier records.</p>
+                        <p><b>Sales & Purchasing</b> · Separate sales and purchase tracking/ledgers, invoices and
+                            transaction records.</p>
+                        <p><b>Business Reporting</b> · Payment tracking, outstanding balances and operational reports.
+                        </p>
+                    </div>
+                    <div class="skill">
+                        <h3>Tools & Deployment</h3>
+                        <p>Figma, Adobe XD, InfinityFree hosting, Progressive Web App (PWA) concepts, testing and web
+                            application deployment.</p>
+                    </div>
+                </div>
+            </section>
+            <section id="education">
+                <h2>Education & Certification</h2>
+                <div class="two">
+                    <div class="detail">
+                        <h3>Bachelor of Science with Honours in Business Information Technology (BBIT)</h3>
+                        <p><b>University of Kigali, Rwanda</b><br>Jan 2025 – Jan 2028 · In progress</p>
+                    </div>
+                    <div class="detail">
+                        <h3>Advanced TVET Certificate in Software Development</h3>
+                        <p><b>ETSK MUSHA, Rwamagana, Rwanda</b><br>Sep 2021 – Jul 2024 · NESA</p>
+                    </div>
+                </div>
+                <div class="detail" style="margin-top:18px">
+                    <h3>NOVA SERVICES — Certificate of Completion</h3>
+                    <p>April 2024 · <b>Distinction (90%)</b></p>
+                    <p>UI/front-end design (Figma, Adobe XD, HTML, CSS, JavaScript), PHP/MySQL back-end development,
+                        website administration and security, and Python desktop applications.</p>
+                </div>
+            </section>
+            <section id="experience">
+                <h2>Experience</h2>
+                <div class="detail">
+                    <h3>Independent Software Developer — Personal Projects</h3>
+                    <p><b>Self-employed, Kigali | July 2026 – August 2026</b></p>
+                    <ul>
+                        <li>Designed, developed and deployed SSHMS PRO for Sunlight Supply Hardware LTD.</li>
+                        <li>Built inventory, sales, purchase, customer, supplier, payment and reporting modules.</li>
+                        <li>Implemented separate sales and purchase tracking/ledgers, authentication and role-based
+                            access control.</li>
+                        <li>Used PHP, MySQL/MariaDB, PDO, MVC, HTML, CSS and JavaScript.</li>
+                    </ul>
+                </div>
+            </section>
+            <section id="projects">
+                <h2>Selected Projects</h2>
+                <p class="intro">Selected work demonstrating software development and business information management.
+                </p>
+                <div class="projects">
+                    <article class="project">
+                        <div class="tag">Featured · Web application</div>
+                        <h3>SSHMS PRO</h3>
+                        <p><b>Hardware Store Management System — Sunlight Supply Hardware LTD</b></p>
+                        <p>A centralized web application for managing hardware-store operations.</p>
+                        <ul>
+                            <li>Dashboard, products, categories and stock monitoring</li>
+                            <li>Separate sales and purchase tracking/ledgers</li>
+                            <li>Invoices, customer records, payment tracking and outstanding balances</li>
+                            <li>Cash, Mobile Money and bank payment recording</li>
+                            <li>Supplier management, role-based access and business reports</li>
+                        </ul>
+                        <div class="tech">PHP · MySQL/MariaDB · HTML5 · CSS3 · JavaScript · PDO · MVC · InfinityFree
+                        </div><a href="https://sshmspro.infinityfreeapp.com/" target="_blank"
+                            rel="noopener noreferrer">Open SSHMS PRO ↗</a>
+                        <div class="preview-note"><b>Project preview:</b> The live application may require authorized
+                            sign-in. Contact me to request a guided walkthrough or relevant dashboard, inventory and
+                            sales/purchase screen captures.</div>
+                    </article>
+                    <article class="project">
+                        <div class="tag">Personal project · Web development</div>
+                        <h3>Personal Portfolio Website</h3>
+                        <p>A responsive website presenting my profile, skills, education and software development
+                            projects.</p>
+                        <ul>
+                            <li>Responsive desktop and mobile layout</li>
+                            <li>Section-based navigation and project details</li>
+                            <li>Professional contact and profile links</li>
+                        </ul>
+                        <div class="tech">HTML5 · CSS3 · JavaScript · Netlify</div><a
+                            href="https://jeanloicburasa.netlify.app" target="_blank" rel="noopener noreferrer">Visit
+                            portfolio site ↗</a>
+                    </article>
+                </div>
+            </section>
+            <section id="contact">
+                <div class="contact">
+                    <h2>Let's connect</h2>
+                    <p>I am interested in opportunities involving <b>AI response evaluation, AI agent workflows, data
+                            annotation and labeling, data management, and junior software development.</b> I am also
+                        open to opportunities involving online research and digital operations.</p>
+                    <div class="actions">
+                        <a class="btn primary" href="mailto:jeanloicburasa@gmail.com">Email me</a>
+                        <a class="btn" href="https://linkedin.com/in/jean-loic-burasa" target="_blank"
+                            rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+                        <a class="btn" href="https://sshmspro.infinityfreeapp.com/" target="_blank" rel="noopener noreferrer">SSHMS
+                            PRO ↗</a>
+                            
+                        </div>
+                    <div class="contact-links"><span>jeanloicburasa@gmail.com</span><span>+250 799 330
+                            430</span><span>Kigali, Rwanda</span></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">© <span id="year"></span> BURASA Jean Loic · BURASA.dev</div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
